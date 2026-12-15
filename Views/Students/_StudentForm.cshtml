@@ -1,0 +1,53 @@
+﻿@model StudentTrackWeb.Models.Student
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="StudentId" />
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-2 mb-3">
+        <label asp-for="Age" class="form-label"></label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" asp-items="@((SelectList)ViewBag.Departments)" class="form-select">
+            <option value="">-- Select department --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="SemesterId" class="form-label"></label>
+        <select asp-for="SemesterId" asp-items="@((SelectList)ViewBag.Semesters)" class="form-select">
+            <option value="">-- Select semester --</option>
+        </select>
+        <span asp-validation-for="SemesterId" class="text-danger"></span>
+    </div>
+</div>
+
+<h5 class="mt-2">Marks (0 to 100)</h5>
+<div class="row">
+@for (int i = 0; i < Model.Marks.Count; i++)
+{
+    <div class="col-md-4 mb-3">
+        <input type="hidden" asp-for="Marks[i].CourseId" />
+        <input type="hidden" asp-for="Marks[i].CourseName" />
+        <label asp-for="Marks[i].Mark" class="form-label">@Model.Marks[i].CourseName</label>
+        <input asp-for="Marks[i].Mark" class="form-control" />
+        <span asp-validation-for="Marks[i].Mark" class="text-danger"></span>
+    </div>
+}
+</div>

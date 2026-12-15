@@ -1,0 +1,34 @@
+﻿@model StudentTrackWeb.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3">
+    <h1 class="display-6">StudentTrack</h1>
+    <p class="lead">
+        A student management system. It keeps each student's details, department and marks in
+        3 courses in one database and calculates every student's GPA automatically.
+    </p>
+    <p class="mb-0">
+        <strong>Problem:</strong> marks kept on paper or in loose spreadsheets are slow to search and easy to get wrong.<br />
+        <strong>Intended users:</strong> teachers and administrators responsible for student records.
+    </p>
+</div>
+
+@if (Model.Connected)
+{
+    <div class="alert alert-success">Database connection: <strong>OK</strong> (studenttracking)</div>
+    <div class="row text-center mb-4">
+        <div class="col-md-4"><div class="card p-3"><h2>@Model.Students</h2>Students</div></div>
+        <div class="col-md-4"><div class="card p-3"><h2>@Model.Departments</h2>Departments</div></div>
+        <div class="col-md-4"><div class="card p-3"><h2>@Model.Courses</h2>Courses</div></div>
+    </div>
+    <a asp-controller="Students" asp-action="Index" class="btn btn-primary">Manage students</a>
+}
+else
+{
+    <div class="alert alert-danger">
+        Cannot reach the database. Is MySQL running in XAMPP?<br />
+        <small>@Model.Error</small>
+    </div>
+}

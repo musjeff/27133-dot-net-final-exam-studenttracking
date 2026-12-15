@@ -1,0 +1,28 @@
+﻿@model StudentTrackWeb.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<h1 class="h3">@Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.StudentId</dd>
+    <dt class="col-sm-3">Age</dt><dd class="col-sm-9">@Model.Age</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Department</dt><dd class="col-sm-9">@Model.DepartmentName</dd>
+</dl>
+
+<table class="table table-sm w-auto">
+    <thead><tr><th>Course</th><th>Mark</th></tr></thead>
+    <tbody>
+    @foreach (var m in Model.Marks)
+    {
+        <tr><td>@m.CourseName</td><td>@m.Mark</td></tr>
+    }
+    </tbody>
+</table>
+
+<p class="fw-bold">GPA: @Model.Gpa.ToString("0.00")</p>
+
+<a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to list</a>

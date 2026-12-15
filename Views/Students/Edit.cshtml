@@ -1,0 +1,16 @@
+﻿@model StudentTrackWeb.Models.Student
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<h1 class="h3">Edit student #@Model.StudentId</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.StudentId" method="post">
+    <partial name="_StudentForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
